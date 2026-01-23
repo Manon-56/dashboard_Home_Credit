@@ -64,7 +64,7 @@ run = st.button(label="Calculer", width=100, type="primary")
 
 if run:
     response = requests.post(
-        api_location, json={"SK_ID_CURR": int(id_client)}
+        f"{api_location}/predict", json={"SK_ID_CURR": int(id_client)}
     )
     if response.status_code != 200:
         st.error(f"Erreur lors de l'appel à l'API: {response.status_code}")
@@ -198,7 +198,7 @@ if st.session_state.results is not None:
             
             # Appel API pour recalcul
             response = requests.post(
-                api_location, 
+                f"{api_location}/predict_modified", 
                 json=modified_data
             )
             
@@ -260,7 +260,7 @@ if st.session_state.results is not None:
 
         if analyze:
             response = requests.post(
-                api_location, 
+                f"{api_location}/get_feature_info", 
                 json={"feature_name": selected_feature}
             )
             if response.status_code != 200:
