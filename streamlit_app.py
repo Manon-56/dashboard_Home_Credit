@@ -18,6 +18,8 @@ if 'modified_features' not in st.session_state:
 if 'show_modification' not in st.session_state:
     st.session_state.show_modification = False
 
+api_location = "https://api-homecredit.onrender.com"
+
 
 def deserialize_explanation(d: dict) -> shap.Explanation:
     """
@@ -62,7 +64,7 @@ run = st.button(label="Calculer", width=100, type="primary")
 
 if run:
     response = requests.post(
-        "http://localhost:5000/predict", json={"SK_ID_CURR": int(id_client)}
+        api_location, json={"SK_ID_CURR": int(id_client)}
     )
     if response.status_code != 200:
         st.error(f"Erreur lors de l'appel à l'API: {response.status_code}")
@@ -196,7 +198,7 @@ if st.session_state.results is not None:
             
             # Appel API pour recalcul
             response = requests.post(
-                "http://localhost:5000/predict_modified", 
+                api_location, 
                 json=modified_data
             )
             
@@ -258,7 +260,7 @@ if st.session_state.results is not None:
 
         if analyze:
             response = requests.post(
-                "http://localhost:5000/get_feature_info", 
+                api_location, 
                 json={"feature_name": selected_feature}
             )
             if response.status_code != 200:
